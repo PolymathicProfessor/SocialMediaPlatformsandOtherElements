@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 14: Promotion II - Social Media & Other Promotion Elements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #1e3c72;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section h2::before {
+            content: "📌";
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+        
+        .section h3 {
+            color: #2a5298;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+            padding-left: 20px;
+            border-left: 3px solid #764ba2;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h4::before {
+            content: "▶";
+            margin-right: 10px;
+            color: #764ba2;
+        }
+        
+        .card p, .card ul {
+            color: #555;
+            font-size: 1em;
+        }
+        
+        .card ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .card li {
+            margin: 8px 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px solid #ff9a8b;
+        }
+        
+        .highlight-box strong {
+            color: #d63031;
+            font-size: 1.1em;
+        }
+        
+        .key-terms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .term {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95em;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .process-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            gap: 15px;
+        }
+        
+        .process-step {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .process-step::after {
+            content: "→";
+            position: absolute;
+            right: -25px;
+            font-size: 2em;
+            color: #667eea;
+        }
+        
+        .process-step:last-child::after {
+            content: "";
+        }
+        
+        .process-step h5 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .stats-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .stats-box ul {
+            list-style: none;
+        }
+        
+        .stats-box li {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .platform-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-flow {
+                flex-direction: column;
+            }
+            
+            .process-step::after {
+                content: "↓";
+                right: auto;
+                bottom: -30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Social Media Platforms and Other Promotion Elements</h1>
+            <p>A Comprehensive Marketing Communication Guide</p>
+        </header>
+        
+        <div class="content">
+            
+            <!-- Introduction Section -->
+            <div class="section">
+                <h2>🎯 Overview</h2>
+                <p>This chapter focuses on <strong>social media marketing</strong>, <strong>direct marketing</strong>, <strong>personal selling</strong>, and <strong>public relations</strong> as key elements of the promotion mix. Unlike traditional one-to-many communication, these methods leverage many-to-many and one-to-one models.</p>
+                
+                <div class="highlight-box">
+                    <strong>The Groundswell:</strong> A social trend where people use technology to get what they need from each other rather than from traditional institutions like corporations. Today's consumers increasingly rely on social interactions for information, news, and entertainment.
+                </div>
+            </div>
+            
+            <!-- Social Media Section -->
+            <div class="section">
+                <h2>🌐 1. Social Media Marketing</h2>
+                
+                <div class="key-terms">
+                    <span class="term">Social Media</span>
+                    <span class="term">Social Networks</span>
+                    <span class="term">Brand Community</span>
+                    <span class="term">Brand Ambassadors</span>
+                    <span class="term">Social Commerce</span>
+                    <span class="term">Viral Marketing</span>
+                    <span class="term">Buzz Marketing</span>
+                </div>
+                
+                <h3>📊 Key Statistics</h3>
+                <div class="stats-box">
+                    <ul>
+                        <li>💰 Internet advertising spending expected to exceed <strong>$690 billion globally (2024 projection)</strong></li>
+                        <li>📱 Consumers engage in <strong>media multitasking</strong> or <strong>second screening</strong></li>
+                        <li>📉 Growth of <strong>cord-cutting</strong> as consumers cancel cable subscriptions</li>
+                        <li>🔄 Continued shift from traditional to digital advertising platforms</li>
+                        <li>📊 Social media advertising dominance with platforms like Facebook earning <strong>$164.5 billion (2024)</strong></li>
+                    </ul>
+                </div>
+                
+                <h3>🔑 Major Social Media Platforms</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4><span class="platform-icon">👥</span>Facebook</h4>
+                        <p><strong>3.07 billion monthly | 2.11 billion daily active users</strong></p>
+                        <ul>
+                            <li>Most popular social networking site globally</li>
+                            <li>Losing college-aged users to Instagram, Snapchat, TikTok</li>
+                            <li>Create brand communities & drive engagement</li>
+                            <li>Users spend avg. 20-30 minutes daily (2024-2025)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4><span class="platform-icon">📸</span>Instagram</h4>
+                        <p><strong>2 billion monthly active users</strong></p>
+                        <ul>
+                            <li>Visual content platform for photos & videos</li>
+                            <li>Sponsored posts & influencer marketing</li>
+                            <li>61% of users discover products on platform</li>
+                            <li>Users spend avg. 33-35 minutes daily (2024-2025)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4><span class="platform-icon">🎵</span>TikTok</h4>
+                        <p><strong>1.58-1.59 billion monthly active users</strong></p>
+                        <ul>
+                            <li>Short-form video content (up to 60 seconds)</li>
+                            <li>In-feed video ads & hashtag challenges</li>
+                            <li>"Stitches" allow user responses</li>
+                            <li>Users spend avg. 52-95 minutes daily (2024-2025)</li>
+                            <li>Facing regulatory restrictions in some countries</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4><span class="platform-icon">🎥</span>YouTube</h4>
+                        <p><strong>2.53-2.7 billion monthly active users</strong></p>
+                        <ul>
+                            <li>Free online video platform (long & short-form)</li>
+                            <li>Popular for product reviews & unboxing videos</li>
+                            <li>YouTube Shorts: 70-90 billion daily views</li>
+                            <li>Shoppable ads available</li>
+                            <li>Users spend avg. 48 minutes daily (2024-2025)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4><span class="platform-icon">👻</span>Snapchat</h4>
+                        <p><strong>Ephemeral content</strong></p>
+                        <ul>
+                            <li>Content available for limited time (24 hours)</li>
+                            <li>Most popular among U.S. teenagers</li>
+                            <li>"Discovery" area with brand content</li>
+                            <li>Augmented Reality (AR) features</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4><span class="platform-icon">🎮</span>Twitch</h4>
+                        <p><strong>Live streaming platform</strong></p>
+                        <ul>
+                            <li>Most used for video game broadcasting</li>
+                            <li>Also hosts cooks, artists, musicians</li>
+                            <li>Real-time audience engagement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4><span class="platform-icon">✖️</span>X (Twitter)</h4>
+                        <p><strong>166 million mDAUs</strong></p>
+                        <ul>
+                            <li>Micro-blogging service</li>
+                            <li>Broadcast medium (one-to-many)</li>
+                            <li>Character limit expanded to 280 (4,000 for subscribers)</li>
+                            <li>Critical for brand monitoring</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4><span class="platform-icon">📌</span>Pinterest</h4>
+                        <p><strong>500+ million monthly active users globally</strong></p>
+                        <ul>
+                            <li>Visual discovery engine & social media outlet</li>
+                            <li>1 billion monthly site visits</li>
+                            <li>84+ million users in the U.S. (2024-2025)</li>
+                            <li>Buyable pins for e-commerce</li>
+                            <li>50%+ brand value growth since 2021</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>🏪 Social Commerce</h3>
+                <div class="highlight-box">
+                    <strong>Social Commerce:</strong> Consumer decision-making activities that occur in, or are influenced by, someone's social network. Examples include:
+                    <ul style="margin-top: 10px;">
+                        <li>📌 Pinterest's buyable pins</li>
+                        <li>🎥 YouTube's shoppable ads</li>
+                        <li>👻 Snapchat's shoppable show "The Drop"</li>
+                        <li>📱 Augmented Reality shopping features</li>
+                    </ul>
+                </div>
+                
+                <h3>🌍 Virtual Worlds & Metaverse</h3>
+                <div class="card">
+                    <h4>Virtual Goods & Digital Environments</h4>
+                    <p><strong>Avatars</strong> - Graphic representations of users that interact in real time</p>
+                    <ul>
+                        <li>Online highly engaging digital environments</li>
+                        <li>Virtual goods market expected to grow to <strong>$8 billion by 2030</strong></li>
+                        <li>Users spend real money on digital products</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Sales Promotion Section -->
+            <div class="section">
+                <h2>🎁 2. Sales Promotion</h2>
+                
+                <div class="key-terms">
+                    <span class="term">Coupons</span>
+                    <span class="term">Rebates</span>
+                    <span class="term">Frequency Programs</span>
+                    <span class="term">Contests & Sweepstakes</span>
+                    <span class="term">Product Sampling</span>
+                    <span class="term">Trade Promotions</span>
+                </div>
+                
+                <p><strong>Definition:</strong> Programs designed to build interest in or encourage purchase of a good or service during a specified period.</p>
+                
+                <h3>👥 Consumer Sales Promotions</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Price-Based Promotions</h4>
+                        <ul>
+                            <li><strong>Coupons:</strong> Certificates redeemable for money off</li>
+                            <li><strong>Price Deals & Rebates:</strong> Temporary price reductions</li>
+                            <li><strong>Frequency Programs:</strong> Loyalty rewards for repeat purchases</li>
+                            <li><strong>Special/Bonus Packs:</strong> More product for same price</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Attention-Getting Promotions</h4>
+                        <ul>
+                            <li><strong>Contests:</strong> Test of skill</li>
+                            <li><strong>Sweepstakes:</strong> Based on chance</li>
+                            <li><strong>Premiums:</strong> Free items with purchase</li>
+                            <li><strong>Product Sampling:</strong> Trial-size distributions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>🏢 Trade Sales Promotions (B2B)</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Discount Promotions</h4>
+                        <ul>
+                            <li><strong>Merchandising Allowance:</strong> Discounts based on sales volume</li>
+                            <li><strong>Case Allowance:</strong> Volume-based price breaks</li>
+                            <li><strong>Forward Buying:</strong> Purchasing during discount periods</li>
+                            <li><strong>Diverting:</strong> Reselling stockpiled goods</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Visibility Promotions</h4>
+                        <ul>
+                            <li><strong>Trade Shows:</strong> Industry exhibitions</li>
+                            <li><strong>Co-op Advertising:</strong> Shared advertising costs (typically 50%)</li>
+                            <li><strong>POP Displays:</strong> Point-of-purchase materials</li>
+                            <li><strong>Push Money:</strong> Bonuses for selling products</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Personal Selling Section -->
+            <div class="section">
+                <h2>🤝 3. Personal Selling</h2>
+                
+                <div class="key-terms">
+                    <span class="term">Relationship Selling</span>
+                    <span class="term">Transactional Selling</span>
+                    <span class="term">CRM Software</span>
+                    <span class="term">Social Selling</span>
+                    <span class="term">Team Selling</span>
+                </div>
+                
+                <p><strong>Definition:</strong> Direct interaction between a company representative and a customer to communicate about a good or service.</p>
+                
+                <h3>👔 Types of Sales Jobs</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Order Taker</h4>
+                        <p>Processes customer-initiated transactions. Typically lowest-paid position.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Technical Specialist</h4>
+                        <p>Provides product demonstrations and expertise. Offers sales support but doesn't close sales.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Missionary Salesperson</h4>
+                        <p>Stimulates demand without taking orders. Promotes and encourages but doesn't sell directly.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>New-Business Salesperson</h4>
+                        <p>Finds and converts new customers. Highly creative, well-paid position.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Order Getter (Account Manager)</h4>
+                        <p>Builds long-term relationships with clients. Most directly responsible for client business.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Team Selling</h4>
+                        <p>Cross-functional team includes salesperson, technical specialist, engineers. Used for key accounts.</p>
+                    </div>
+                </div>
+                
+                <h3>📱 Technology & Personal Selling</h3>
+                <div class="card">
+                    <h4>Digital Tools Transforming Sales</h4>
+                    <ul>
+                        <li><strong>CRM Software:</strong> Customer relationship management systems</li>
+                        <li><strong>Cloud Computing:</strong> Improved information storage and access</li>
+                        <li><strong>PRM:</strong> Partner relationship management linking firms</li>
+                        <li><strong>VoIP:</strong> Voice-over Internet Protocol (e.g., Skype, Zoom)</li>
+                        <li><strong>Social Selling:</strong> Using social media platforms (Twitter, LinkedIn)</li>
+                        <li><strong>AI Integration:</strong> Predictive analytics, automated tasks</li>
+                        <li><strong>Virtual Offices:</strong> Remote selling capabilities</li>
+                    </ul>
+                </div>
+                
+                <h3>🎯 The Creative Selling Process</h3>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <h5>1. Prospect & Qualify</h5>
+                        <p>Identify potential customers</p>
+                    </div>
+                    <div class="process-step">
+                        <h5>2. Preapproach</h5>
+                        <p>Research & plan interview</p>
+                    </div>
+                    <div class="process-step">
+                        <h5>3. Approach</h5>
+                        <p>Contact prospect, build rapport</p>
+                    </div>
+                    <div class="process-step">
+                        <h5>4. Presentation</h5>
+                        <p>Demonstrate benefits & value</p>
+                    </div>
+                    <div class="process-step">
+                        <h5>5. Handle Objections</h5>
+                        <p>Address concerns professionally</p>
+                    </div>
+                    <div class="process-step">
+                        <h5>6. Close</h5>
+                        <p>Gain purchase commitment</p>
+                    </div>
+                    <div class="process-step">
+                        <h5>7. Follow-Up</h5>
+                        <p>Ensure satisfaction & loyalty</p>
+                    </div>
+                </div>
+                
+                <h3>🆚 Selling Approaches</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Transactional Selling (Hard Sell)</h4>
+                        <ul>
+                            <li>Focus on immediate sale</li>
+                            <li>Little concern for long-term relationship</li>
+                            <li>Can create resentment</li>
+                            <li>Diminishes satisfaction and loyalty</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Relationship Selling</h4>
+                        <ul>
+                            <li><strong>Securing:</strong> Convert prospects to believers</li>
+                            <li><strong>Developing:</strong> Find ways to add value together</li>
+                            <li><strong>Maintaining:</strong> Build satisfaction & loyalty</li>
+                            <li>Focus on long-term partnerships</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Public Relations Section -->
+            <div class="section">
+                <h2>📢 4. Public Relations (PR)</h2>
+                
+                <div class="key-terms">
+                    <span class="term">Publicity</span>
+                    <span class="term">Crisis Management</span>
+                    <span class="term">Press Release</span>
+                    <span class="term">Sponsorships</span>
+                    <span class="term">Guerrilla Marketing</span>
+                    <span class="term">Brand Evangelists</span>
+                </div>
+                
+                <p><strong>Definition:</strong> Communication function that builds good relationships with an organization's publics (consumers, stockholders, legislators, stakeholders).</p>
+                
+                <div class="highlight-box">
+                    <strong>The Basic Rule of Good PR:</strong> "Do something good, and then talk about it." PR messages are more credible than paid advertisements because they appear as independent information.
+                </div>
+                
+                <h3>🎯 PR Objectives</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Strategic Goals</h4>
+                        <ul>
+                            <li>Introduce new products to retailers/consumers</li>
+                            <li>Influence government legislation (lobbying)</li>
+                            <li>Enhance organizational image</li>
+                            <li>Provide advice/counsel to top management</li>
+                            <li>Enhance city/region/country image</li>
+                            <li>Manage crisis situations</li>
+                            <li>Highlight community involvement</li>
+                            <li>Bring attention to social issues</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>📝 PR Tactics</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Press Release</h4>
+                        <ul>
+                            <li>Most common PR communication</li>
+                            <li>Timely topics related to news</li>
+                            <li>Consumer information releases</li>
+                            <li>Research project stories</li>
+                            <li><strong>Video News Release (VNR):</strong> Film format version</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Internal & External Communications</h4>
+                        <ul>
+                            <li><strong>Internal PR:</strong> Company newsletters, closed-circuit TV</li>
+                            <li><strong>Investor Relations:</strong> Communications for financial supporters</li>
+                            <li><strong>Lobbying:</strong> Influencing government officials</li>
+                            <li><strong>Speech Writing:</strong> Executive communications</li>
+                            <li><strong>Corporate Identity:</strong> Logos, brochures, design</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Events & Engagement</h4>
+                        <ul>
+                            <li><strong>Sponsorships:</strong> Financial support for events</li>
+                            <li><strong>Special Events:</strong> Planning and implementation</li>
+                            <li><strong>Media Relations:</strong> Building journalist connections</li>
+                            <li><strong>Brand Ambassadors:</strong> Loyal customer advocates</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Guerrilla Marketing</h4>
+                        <ul>
+                            <li>Innovative, low-budget tactics</li>
+                            <li><strong>Ambient Advertising:</strong> Non-traditional message placement</li>
+                            <li>"Ambushing" consumers unexpectedly</li>
+                            <li>Cost-effective attention capture</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>🚨 Crisis Management</h3>
+                <div class="highlight-box">
+                    <strong>Crisis Management:</strong> The process of managing a company's reputation when a negative event threatens the organization's image. Even a single negative event can cause permanent damage to company reputation, product success, and stockholder equity.
+                    <ul style="margin-top: 10px;">
+                        <li>✓ Have a crisis management plan in place</li>
+                        <li>✓ Respond quickly and transparently</li>
+                        <li>✓ Manage information flow to prevent panic</li>
+                        <li>✓ Address stakeholder concerns directly</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Buzz Marketing Section -->
+            <div class="section">
+                <h2>🐝 5. Buzz Marketing & Word-of-Mouth</h2>
+                
+                <div class="key-terms">
+                    <span class="term">Word-of-Mouth (WOM)</span>
+                    <span class="term">Viral Marketing</span>
+                    <span class="term">Tryvertising</span>
+                    <span class="term">F-Commerce</span>
+                    <span class="term">Memes</span>
+                    <span class="term">Brand Polarization</span>
+                </div>
+                
+                <p><strong>Buzz Marketing:</strong> Marketing that relies on consumers sharing opinions about products with friends and neighbors. More credible than paid advertising.</p>
+                
+                <h3>📈 Buzz Building Techniques</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>Viral Marketing</h4>
+                        <p>Marketing activities that increase brand awareness by consumers passing messages to others in exponential fashion.</p>
+                        <ul>
+                            <li>Video clips</li>
+                            <li>Interactive games</li>
+                            <li>Shareable content</li>
+                            <li>Social media amplification</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Brand Ambassadors & Evangelists</h4>
+                        <p>Loyal customers recruited to communicate and sell to others.</p>
+                        <ul>
+                            <li>Heavy product users</li>
+                            <li>Genuinely care about brand</li>
+                            <li>Often work without pay</li>
+                            <li>Know target audience intimately</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Tryvertising</h4>
+                        <p>Advertising by sampling designed to create buzz about a product.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>F-Commerce</h4>
+                        <p>E-commerce that takes place on Facebook, leveraging social connections.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <strong>Brand Polarization:</strong> The gap between good buzz and bad buzz. Happy customers share excitement, but unhappy customers are even more eager to share negative experiences.
+                </div>
+                
+                <h3>⚠️ Ethical Concerns in Buzz Marketing</h3>
+                <div class="card">
+                    <h4>Critical Issues to Avoid</h4>
+                    <ul>
+                        <li>❌ <strong>Deepfakes:</strong> Unauthorized digital simulations of celebrities</li>
+                        <li>❌ <strong>Sock Puppeting:</strong> Company executives posing as consumers</li>
+                        <li>❌ <strong>Paid Influencer Programs:</strong> Undisclosed compensation for endorsements</li>
+                        <li>❌ <strong>Targeting Children/Teens:</strong> Marketing to vulnerable audiences</li>
+                        <li>❌ <strong>Property Damage:</strong> Buzz activities that harm property</li>
+                        <li>❌ <strong>Deceptive Activities:</strong> Deliberately misleading consumers</li>
+                    </ul>
+                </div>
+                
+                <div class="stats-box">
+                    <h4>🏢 Industry Recognition</h4>
+                    <ul>
+                        <li><strong>WOMMA:</strong> Word-of-Mouth Marketing Association</li>
+                        <li>Major consumer brands employ WOM marketing managers</li>
+                        <li>Millions spent on creating positive consumer buzz</li>
+                        <li>FTC requires disclosure of material connections to brands</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Key Concepts Section -->
+            <div class="section">
+                <h2>🔑 Essential Concepts & Terms</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h4>Communication Models</h4>
+                        <ul>
+                            <li><strong>One-to-Many:</strong> Traditional advertising</li>
+                            <li><strong>Many-to-Many:</strong> Social media interactions</li>
+                            <li><strong>One-to-One:</strong> Personal selling, direct marketing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Digital Trends</h4>
+                        <ul>
+                            <li><strong>Cord-Cutting:</strong> Canceling cable for streaming</li>
+                            <li><strong>Second Screening:</strong> Media multitasking</li>
+                            <li><strong>Internet of Things (IoT):</strong> Connected devices communicating</li>
+                            <li><strong>Short-Form Storytelling:</strong> Brief, engaging content</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Technology Features</h4>
+                        <ul>
+                            <li><strong>Augmented Reality (AR):</strong> Enhanced real-world views</li>
+                            <li><strong>Location-Based Networks:</strong> GPS-enabled social platforms</li>
+                            <li><strong>Avatars:</strong> Digital user representations</li>
+                            <li><strong>Virtual Goods:</strong> Digital products for online use</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Sales Terminology</h4>
+                        <ul>
+                            <li><strong>Prospecting:</strong> Identifying potential customers</li>
+                            <li><strong>Qualifying:</strong> Determining purchase likelihood</li>
+                            <li><strong>Cold Calling:</strong> Contacting prospects without introduction</li>
+                            <li><strong>Objections:</strong> Reasons for purchase reluctance</li>
+                            <li><strong>Close:</strong> Gaining purchase commitment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Future Trends Section -->
+            <div class="section">
+                <h2>🚀 Future Trends in Promotion</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h4>Artificial Intelligence (AI)</h4>
+                        <ul>
+                            <li>Prioritizing customers</li>
+                            <li>Enhancing salesperson productivity</li>
+                            <li>Automating time-consuming tasks</li>
+                            <li>AI-powered chatbots for customer connection</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Millennials' Influence</h4>
+                        <ul>
+                            <li>Rising influence as buyers and sellers</li>
+                            <li>Different communication preferences</li>
+                            <li>Digital-first approach</li>
+                            <li>Value authenticity and transparency</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Account-Based Selling</h4>
+                        <ul>
+                            <li>Choosing the best way to sell to individual B2B customers</li>
+                            <li>Personalized approaches</li>
+                            <li>Data-driven strategies</li>
+                            <li>Customized solutions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Integrated Strategies</h4>
+                        <ul>
+                            <li>Blending traditional and digital media</li>
+                            <li>Coordinated multi-channel campaigns</li>
+                            <li>Consistent messaging across platforms</li>
+                            <li>Engaging, value-adding content</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Takeaway Section -->
+            <div class="section">
+                <h2>🎯 Key Takeaway</h2>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <strong>Essential Insight:</strong> Modern marketing communication requires an integrated approach that combines social media engagement, sales promotions, personal relationships, public relations, and authentic word-of-mouth to create value for customers and build lasting brand loyalty. Success comes from coordinating multiple channels and maintaining consistent, engaging messaging across all platforms.
+                </div>
+            </div>
+            
+        </div>
+        
+        <footer>
+            <p><strong>Chapter 14: Promotion II - Social Media Platforms and Other Promotion Elements</strong></p>
+            <p>Principles of Marketing | Created for Class Discussion</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">© 2025 - Based on Solomon Marketing Textbook</p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.8;">📊 Platform statistics updated with current 2024-2025 data from industry sources</p>
+        </footer>
+    </div>
+</body>
+</html>
